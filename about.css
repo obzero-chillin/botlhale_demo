@@ -1,10 +1,22 @@
-.fullCont{
-    overflow: hidden;
-    border-radius: 10px;
+.academicsfullCont{
+    position: relative;
+    width:100%;
+    height:100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    
+    margin:0;
+    
 }
-.full{
-    height:auto;
-    object-fit: fill;
+.aboutTopImg::before{   
+    content: "";
+    display: inherit;
+    position: absolute;
+    inset: 0;
+    background: hsla(214, 69%, 14%, 0.747);
 
     
 }
@@ -33,11 +45,28 @@
     color: white;
     height:70vh;
 
-    background-image: url("assets/achievers.png");
+    background-image: url("assets/archery1.png");
     background-position: center;
     background-repeat: no-repeat;
     background-size: 100%;
 
+}
+.aboutInfo{
+    width:85%;
+}
+.aboutCardContainer{
+    width:100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 3rem;
+}
+.aboutCard{
+    padding:1rem 2rem;
+    width:50%;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: var(--expensiveBoxShadow);
 }
 #aboutIntroText{
     z-index: 2;
@@ -67,26 +96,17 @@
     width:100%;
     height: auto;
 }
-#principal{
-    margin-top: -5rem;
-    width:50rem;
-    background-color: white;    
-    display: grid;
-    grid-template-columns: 1fr 3fr;
-    grid-template-rows: 1fr;
-    border-radius: 10px;
-    box-shadow: var(--expensiveBoxShadow);
+#studentLifeBtn{
+    background-color: var(--tetiary1);
+    padding-inline: 2rem;
+    padding-block: 1rem;
+    width: fit-content;
+    border-radius: 100vw;
+    color: white;
+    line-height: 3rem;
 }
-#principalImg{
-    width:70%;
-    aspect-ratio: 1;
-    background-color: red;
-    border-radius: 50%;
-    margin-block: 1rem;
-    margin-inline: 2rem;
-}
-#principalWelcome{
-    margin-left: 4rem;
+#whychooseus{
+    margin-top:-5%;
 }
 #stats{
     width:100%;
@@ -128,8 +148,6 @@
 }
 #statsSection1>div.exception{
     max-width: 80%;
-    display: flex;
-    flex-direction: column;   
     background-color: var(--bg);
     padding:0.5rem 1rem 0.5rem 1rem;
     font-size: 1rem;
@@ -141,6 +159,8 @@
 
 .big{
     font-size: 300%;
+    font-weight: bold;
+    color: red;
 }
 .bold{
     font-weight: bold;
@@ -150,7 +170,7 @@
     height: 100vh; 
     width: 100%;
     position: fixed;
-    background-image: url("assets/scienceLab.png");
+    background-image: url("assets/line.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -173,30 +193,8 @@
     #about{
         gap:3rem;
     }
-    #principal{
-    margin: 1rem 1rem 0rem 1rem !important;
-    width:90vw;
-    background-color: white;  
     
-    padding:0.5rem 1rem 0.5rem 1rem;
  
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
-    border-radius: 10px;
-    box-shadow: var(--expensiveBoxShadow);
-}
-    #principalImg{
-        width:30%;
-        aspect-ratio: 1;
-        background-color: red;
-        border-radius: 50%;
-        margin-block: 0rem;
-        margin-inline: 0rem;
-}
-    #principalWelcome{
-        margin-left: 0rem;
-}
     #aboutIntro{
     position: relative;
     display: grid;
@@ -211,9 +209,25 @@
     background-position: center;
     background-repeat: no-repeat;
     
-    background-size: 100% 100%;
+    background-size: 100%;
 
 }
+    .academicsfullCont{
+        text-align: center;
+    }
+    .aboutInfo{
+        width:90%;
+    }
+    .aboutCardContainer{
+        flex-direction: column;
+        gap:0rem;
+    }
+    .aboutCard{
+        width:100%;
+        background-color: var(--bg);
+        box-shadow: none;
+        padding:0rem 1rem;
+    }
     #statsCont{
     display: grid;
     grid-template-columns: 1fr;
@@ -238,30 +252,9 @@
     #about{
         gap:3rem;
     }
-    #principal{
-    margin: 1rem 1rem 0rem 1rem !important;
-    width:90vw;
-    background-color: white;  
     
-    padding:0.5rem 1rem 0.5rem 1rem;
- 
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
-    border-radius: 10px;
-    box-shadow: var(--expensiveBoxShadow);
-}
-    #principalImg{
-        width:30%;
-        aspect-ratio: 1;
-        background-color: red;
-        border-radius: 50%;
-        margin-block: 0rem;
-        margin-inline: 0rem;
-}
-    #principalWelcome{
-        margin-left: 0rem;
-}
+    
+    
     #aboutIntro{
     position: relative;
     display: grid;
@@ -276,7 +269,7 @@
     background-position: center;
     background-repeat: no-repeat;
     
-    background-size: 100% 100%;
+    background-size: 100%;
 
 }
     #statsCont{

@@ -5,6 +5,7 @@
 @font-face {
     font-family: "Raleway";
     src: url("/fonts/Raleway-Regular.ttf");
+    
 }
 
 
@@ -14,9 +15,10 @@ body{
     --primary:rgb(247, 247, 247);
     --secondary:rgb(24, 24, 24);
     --tetiary1:rgb(63, 63, 233);
-    --tetiary2:rgb(241, 241, 48);
-    --bg:rgb(245, 245, 245);
-    --p: 1.25rem;
+    --tetiary2:red;
+    --tertiary3:#0b1f3a;;
+    --bg:rgb(243, 243, 243);
+    --p: 1rem;
     --h1:2.5rem;
     --h2:2rem;
     --h3:1.5rem;
@@ -26,7 +28,8 @@ body{
     --expensiveTransition:cubic-bezier(0.4, 0.0, 0.2, 1);
 
 
-    --navHeight:50px;   
+    --navHeight:calc(50px + var(--navPadding)); 
+    --navPadding:0.8rem;  
     color: black;
     max-width: 100vw;
     
@@ -56,6 +59,10 @@ li{
     color:var(--tetiary2) !important;
     font-weight: bold;
 }
+.topicEmphasis{
+    color: var(--tertiary3);
+    font-weight: 900 !important;
+}
 
 p{
     font-size: var(--p);
@@ -66,6 +73,7 @@ h1{
 }
 h2{
     font-size: var(--h2);
+    
 }
 h3{
     font-size: var(--h3);
@@ -74,7 +82,7 @@ header{
     position: fixed;
     z-index: 9999;
     width: 100vw;
-    background-color: rgba(113, 113, 255, 0.753);
+    background-color: var(--tertiary3);
     backdrop-filter: blur(25px);
 
     
@@ -93,6 +101,8 @@ main{
 }
 .navHalf{
     width:50%;
+    padding:var(--navPadding) 0rem var(--navPadding) 0rem;
+    margin: 0;
     height: var(--navHeight);
 
 }
@@ -101,17 +111,22 @@ main{
     flex-direction: row;
     justify-content: space-around;
 }
-.navli{
-    color:var(--bg) !important;
+.navli>a{
+    color:var(--bg);
+}
+.navli:hover{
+    color:var(--tetiary2) !important;
 }
 
-.topImg:not(.introTopImg){
+.topImg:not(.introTop){
     margin-top: var(--navHeight);
     width:100%;
     min-height: 50px;
-    max-height:80vh;
+    height:50vh;
+    max-height:50vh;
+    background-image: url("./assets/students.png");
     background-size: cover;
-    background-position: center;
+    background-position: top;
     background-repeat: no-repeat;
     backdrop-filter: blur(50px);
     
@@ -125,10 +140,10 @@ main{
     height:100%;
 }
 .introTop{
-    margin-top: var(--navHeight);
+    padding-top: 6rem;
     width:100%;
     min-height: 50px;
-    height:100vh;
+    height:75vh;
     
     
     display: flex;
@@ -148,7 +163,7 @@ main{
     z-index: 1;
     width:100%;
     object-fit: cover;
-    filter: contrast(110%) brightness(50%);
+    filter: contrast(110%) brightness(40%);
     
 
     transform: scale(1.25);
@@ -224,6 +239,7 @@ main{
     }
 
 }
+
 #enrollDiv{
     z-index: 2;
     width:100%;
@@ -339,7 +355,7 @@ button:hover{
 }
 #hero{
     display: flex;
-    
+    margin-top: -5%;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -352,9 +368,11 @@ button:hover{
     justify-content: center;
 }
 #heroGridSection1divh1{
-    color:blue;
+    color:var(--tetiary2);
     width:100%;
     text-align: center;
+
+
 }
 #heroGridSection1divh1>h1{
     font-family: Georgia, 'Times New Roman', Times, serif;
@@ -419,6 +437,58 @@ button:hover{
     grid-template-columns: 1fr 1fr;
     place-items: center;
 }
+#programmes{
+    width:80%;
+}
+#programmesGridCont{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding:2rem 2rem 2rem 2rem;
+}
+.card{
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--expensiveBoxShadow);
+    margin: 1rem 1rem 1rem 1rem;
+    padding: 1rem 2rem 1rem 2rem;
+    border-radius: 10px;
+    width: auto;
+}
+.card>h3{
+    font-weight: 900 !important;
+}
+
+.card:hover{
+    scale:1.05;
+    border: 1px solid var(--tetiary2);
+    cursor: pointer;
+}
+.programmesGrid{
+    width:100%;
+    display: grid;
+    place-content: center;
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+#admissionsMini{
+    width: 80%;
+    height: fit-content;
+}
+
+#prospectusBtn{
+    background-color: var(--tetiary1);
+    padding-inline: 2rem;
+    padding-block: 1rem;
+    width: fit-content;
+    border-radius: 100vw;
+    color: white;
+    
+}
+
 #motoContainer{
     background-color: rgb(97, 97, 97);
     
@@ -521,7 +591,22 @@ button:hover{
     }
 
 
-
+footer{
+    z-index: 999;
+    background-color: var(--tertiary3);
+    color: aliceblue;
+    padding:2rem 4rem;
+    margin-top: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+}
+footer>div{
+    display: block;
+}
+footer>div>a{
+    color:white;
+}
 @media (max-width: 767.98px) {
     body{
     --p: 1rem;
@@ -591,6 +676,27 @@ button:hover{
         aspect-ratio: 1;
         display: none;
     }
+    #programmes{
+        width: 80%;
+    }
+    #programmesGridCont{
+        flex-direction: column;
+        justify-content: left;
+        align-items: start;
+        padding:0rem 0rem 0rem 0rem;
+    }
+    .programmesGrid{
+        display:block;
+       
+    }
+    .card{
+      
+        margin: 0rem 0rem 2rem 0rem;
+        
+    }
+    #admissionsMini{
+        width:90%;
+    }
     #gridHome{
         grid-template-columns: 1fr;
         grid-template-rows: 1fr, 1fr;
@@ -640,6 +746,15 @@ button:hover{
     #heroGridSection1divh2{
         max-width: 100vw;
 
+    }
+    footer{
+        background-color: var(--tertiary3);
+        color: aliceblue;
+        padding:2rem 4rem;
+        margin-top: 5rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
     }
 }
 @media (min-width: 768px) and (max-width: 1199.98px){
